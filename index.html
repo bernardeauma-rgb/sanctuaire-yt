@@ -11,10 +11,10 @@
 <iframe id="p" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <script>
 var q = new URLSearchParams(location.search);
-var list = q.get("list") || "", v = q.get("v") || "";
+var list = q.get("list") || "", v = q.get("v") || "", auto = q.get("autoplay") === "1";
 if (!/^[A-Za-z0-9_-]{2,64}$/.test(list)) list = "";
 if (!/^[A-Za-z0-9_-]{11}$/.test(v)) v = "";
-var src = "https://www.youtube-nocookie.com/embed/" + (v || "videoseries") + "?rel=0&modestbranding=1&playsinline=1&hl=fr" + (list ? "&list=" + list : "");
+var src = "https://www.youtube-nocookie.com/embed/" + (v || "videoseries") + "?rel=0&modestbranding=1&playsinline=1&hl=fr" + (list ? "&list=" + list : "") + (auto ? "&autoplay=1" : "");
 document.getElementById("p").src = src;
 </script>
 </body>
